@@ -1,322 +1,348 @@
-# ViDraft - AI视频生成工作流工具
+# 🎬 ViDraft
 
-> 抖音教育视频自动化生产工具 - 从概念到视频的一站式解决方案
+<div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-0.2.0-orange)](pyproject.toml)
+**AI-Powered Douyin Video Generation Workflow**
 
-## 项目简介
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Code style](https://img.shields.io/badge/code%20style-black.svg)](https://github.com/psf/black)
 
-ViDraft 是一个基于**火山方舟**和**阿里百炼**平台的AI视频生成CLI工具，专注于**抖音平台教育类视频**的自动化生产。它能够将心理学、认知科学、社会学、经济学等学科概念自动转化为符合抖音平台规范的爆款短视频。
+**从概念到视频的一站式AI自动化解决方案**
 
-**✨ 最新更新**: 现已支持火山方舟API，提供更强大的视频和图像生成能力！
+[功能特性](#-核心特性) • [快速开始](#-快速开始) • [使用文档](#-使用指南) • [架构设计](#%EF%B8%8F-项目架构) • [贡献指南](#-贡献指南)
 
-### 核心特性
+</div>
 
-- **🎯 抖音原生优化**: 完全适配抖音9:16竖屏规格，60秒标准时长
-- **⚡ 爆款文案生成**: 自动生成符合"黄金3秒法则"的抖音风格文案
-- **🎬 智能分镜头设计**: 快节奏剪辑（2-3秒/镜头），自动生成画面描述
-- **🔄 端到端自动化**: 从概念分析到视频生成的完整工作流
-- **💾 智能缓存**: 避免重复生成，节省API成本
-- **🎨 多种风格**: 支持爆款科普、知识干货、趣味动画等多种风格
+---
 
-## 快速开始
+## 📖 项目简介
+
+**ViDraft** 是一个基于**火山方舟 Seedance API** 和 **阿里百炼 Wanxiang API** 的AI视频自动化生成工具，专注于**抖音教育类短视频**的智能化生产。
+
+> 💡 **核心理念**：输入一个学科概念（如"认知失调"、"锚定效应"），自动生成符合抖音爆款规范的竖屏短视频。
+
+### ✨ 为什么选择 ViDraft？
+
+- 🎯 **开箱即用** - 一行命令从概念生成视频
+- 🚀 **质量保证** - 内置质量评估器，确保生成质量
+- 💰 **成本优化** - 智能缓存机制，避免重复生成
+- 🎨 **抖音原生** - 完全适配抖音9:16竖屏、快节奏、爆款风格
+- 🔄 **端到端** - 概念分析 → 文案生成 → 分镜设计 → 视频生成 → 组装输出
+
+---
+
+## 🎯 核心特性
+
+### 🤖 AI驱动的内容生成
+- **智能需求分析** - 自动提取知识点和传播策略
+- **爆款文案生成** - 符合"黄金3秒法则"的抖音风格文案
+- **智能分镜头设计** - 自动生成9:16竖屏画面描述
+- **质量评估系统** - 6维度质量评分（86.39分评估系统）
+
+### 🎬 专业视频生成
+- **火山方舟 Seedance API** - 支持2-5秒视频生成，音画同步
+- **阿里百炼 Wanxiang API** - 备用视频生成方案
+- **批量并发生成** - 最多5个并发任务，提升效率
+- **智能重试机制** - API调用失败自动重试
+
+### 📊 抖音原生适配
+- **9:16竖屏规格** - 完美适配抖音
+- **快节奏剪辑** - 2-5秒/镜头，平均20个镜头/视频
+- **动态字幕** - 大字体、关键词高亮、动画效果
+- **元数据生成** - 标题、描述、话题标签自动生成
+
+### ⚡ 性能与成本优化
+- **智能缓存系统** - 基于内容hash的缓存，避免重复API调用
+- **异步任务管理** - 异步并发处理，提升生成速度
+- **进度可视化** - Rich终端UI，实时显示生成进度
+
+---
+
+## 🚀 快速开始
 
 ### 环境要求
 
-- Python 3.10+
-- ffmpeg (用于视频处理)
-- 火山方舟API密钥（推荐）或阿里百炼API密钥
+- **Python** 3.10+
+- **FFmpeg** - 用于视频处理和字幕烧录
+- **API密钥** - 火山方舟（推荐）或阿里百炼
 
-### 安装
+### 📦 安装
 
 ```bash
-# 克隆仓库
+# 1. 克隆仓库
 git clone https://github.com/yourname/vidraft.git
 cd vidraft
 
-# 创建虚拟环境
+# 2. 创建虚拟环境
 python -m venv venv
 source venv/bin/activate  # Linux/Mac
 # venv\Scripts\activate  # Windows
 
-# 安装依赖
+# 3. 安装依赖
 pip install -e .
 
-# 配置API密钥
-# 方式1: 使用火山方舟（推荐）
+# 4. 配置API密钥
+cp .env.example .env
+# 编辑 .env 文件，填入您的API密钥
+```
+
+### 🔑 配置API密钥
+
+**方式1: 火山方舟（推荐）**
+
+```bash
 export ARK_API_KEY="your_volcengine_api_key"
 export API_PROVIDER="volcengine"
+```
 
-# 方式2: 使用阿里百炼
+**方式2: 阿里百炼**
+
+```bash
 export BAILIAN_API_KEY="your_bailian_api_key"
 export API_PROVIDER="bailian"
-
-# 验证安装
-vidraft --version
 ```
 
-## 🎬 如何使用生成视频
-
-### 方式1: 一键生成（推荐）
+### 🎬 生成您的第一个视频
 
 ```bash
-# 最简单 - 使用默认配置生成60秒抖音视频
-vidraft generate "认知失调理论"
+# 最简单 - 一键生成60秒抖音视频
+python -m src.main generate "水桶定律" -a "大众"
 
 # 指定时长
-vidraft generate "社会认同原理" --duration 30
+python -m src.main generate "认知失调" --duration 30
 
-# 指定输出路径
-vidraft generate "锚定效应" --output my_video.mp4
-```
-
-**生成的视频包含**：
-- 📹 9:16竖屏视频（1080×1920, 30fps）
-- 📝 爆款文案（黄金3秒开场、6段式结构）
-- 🎬 快节奏剪辑（20个镜头，每个2-5秒）
-- 🎨 抖音风格字幕（大字体、关键词高亮）
-- 🏷️ 话题标签建议
-- 📊 元数据文件（标题、描述、封面文字）
-
-### 方式2: 交互式模式（新手友好）
-
-```bash
-vidraft interactive
-```
-
-系统会引导你完成：
-
-```
-? 请输入学科概念：认知失调理论
-? 视频时长：
-  ❯ 60秒 (标准版，适合完整讲解)
-    30秒 (精简版，适合快节奏)
-    15秒 (极限版，只讲一个点)
-? 目标受众：大学生
-? 抖音风格：
-  ❯ 爆款科普 (快节奏+高对比度)
-
-✓ 需求分析完成
-✓ 文案生成完成 (180字)
-✓ 分镜头设计完成 (20个镜头)
-⠧ 生成视频片段 [8/20]
-
-🎉 抖音视频已就绪！
-📹 输出: douyin_output.mp4
-📝 标题: 为什么你死活不肯认错？
-🏷️  话题: #心理学 #认知科学 #自我提升
-```
-
-### 方式3: 分步生成（高级控制）
-
-#### 步骤1: 生成文案
-
-```bash
-vidraft script "认知失调理论" \
+# 完整参数
+python -m src.main generate "锚定效应" \
+  --audience "大学生" \
   --duration 60 \
-  --audience 大学生 \
-  --output script.json
-
-# 查看生成的文案
-cat script.json | jq '.script.title'
-# 输出: "为什么你死活不肯认错？认知失调揭秘！"
-
-cat script.json | jq '.script.douyin_metadata'
-# 输出话题标签和封面建议
+  --style douyin_viral \
+  --output my_video.mp4
 ```
 
-#### 步骤2: 生成分镜头
-
-```bash
-vidraft storyboard script.json --output storyboard.json
-
-# 查看镜头数量
-cat storyboard.json | jq '.total_shots'
-# 输出: 20
+**输出示例：**
+```
+╭───────────────────── 🎉 完成 ──────────────────────╮
+│ ✅ 抖音视频生成完成！                              │
+│                                                    │
+│ 📹 规格: 1080x1920 (30.0)fps                       │
+│ ⏱️  时长: 86.3秒                                    │
+│ 🎬 镜头: 17个                                      │
+│ 💾 输出: outputs/videos/douyin_20260228_113037.mp4  │
+╰────────────────────────────────────────────────────╯
 ```
 
-#### 步骤3: 生成视频
+---
 
-```bash
-vidraft render storyboard.json --output video.mp4
-```
+## 📖 使用指南
 
-## 📱 抖音发布流程
-
-生成视频后：
-
-```bash
-# 1. 验证视频质量
-vidraft validate video.mp4
-
-# 2. 获取元数据
-cat video_metadata.json
-# 包含: 标题、描述、话题标签、封面文字
-
-# 3. 上传到抖音APP
-# - 打开抖音 → 点击"+" → 上传video.mp4
-# - 输入标题（从metadata获取）
-# - 添加话题标签（从metadata获取）
-# - 发布
-```
-
-## 🎯 使用示例
-
-### 基础用法
+### 命令行界面
 
 ```bash
 # 查看帮助
-vidraft --help
+python -m src.main --help
 
-# 1. 生成文案
-vidraft script "认知失调理论" --duration 60 --output script.json
+# 查看版本
+python -m src.main --version
 
-# 2. 生成分镜头
-vidraft storyboard script.json --output storyboard.json
-
-# 查看配置
-vidraft config list
-
-# 查看缓存统计
-vidraft cache stats
+# 生成视频（核心命令）
+python -m src.main generate [CONCEPT] [OPTIONS]
 ```
 
-## 开发进度
+### 核心命令
 
-### ✅ 已完成
+#### 1️⃣ 生成视频（端到端）
 
-#### Phase 1: 项目基础搭建 (100%)
-- [x] 项目结构初始化
-- [x] 配置管理系统
-- [x] CLI框架搭建
-- [x] 日志系统
-- [x] 抖音默认配置
+```bash
+python -m src.main generate "概念名称" \
+  --audience "目标受众" \
+  --duration 60 \
+  --style douyin_viral
+```
 
-#### Phase 2: 需求分析与文案生成 (100%)
-- [x] 需求分析器 (DemandAnalyzer)
-- [x] 文案生成器 (ScriptWriter)
-- [x] 抖音提示词模板
-- [x] LLM集成与重试机制
-- [x] 缓存系统
+**参数说明：**
+- `CONCEPT` - 学科概念（必填）
+- `-a, --audience` - 目标受众（如：大学生、职场人士）
+- `-d, --duration` - 视频时长：15/30/60秒
+- `-s, --style` - 视频风格：douyin_viral/educational/animation
+- `-o, --output` - 输出文件路径
+- `--no-cache` - 禁用缓存
 
-#### Phase 3: 分镜头设计 (100%)
-- [x] 分镜头设计器 (StoryboardDesigner)
-- [x] 抖音快节奏拆分算法 (2-5秒/镜头)
-- [x] 9:16竖屏画面描述生成
-- [x] 转场效果配置
-- [x] CLI集成 (vidraft storyboard命令)
+#### 2️⃣ 仅生成文案
 
-#### Phase 4: 视频与音频生成 (100%)
-- [x] 万相2.6 i2v API集成
-- [x] TTS音频生成
-- [x] 异步任务管理
-- [x] 并发控制 (5个并发)
-- [x] 重试机制
-- [x] 缓存支持
-- [x] 批量生成
+```bash
+python -m src.main script "概念名称" \
+  --duration 60 \
+  --audience "大学生"
+```
 
-#### Phase 5: 视频组装与后处理 (95%)
-- [x] FFmpeg视频组装
-- [x] 抖音风格字幕生成
-- [x] 快速转场效果
-- [x] 音视频同步
-- [x] 字幕烧录
-- [x] 视频优化
-- [ ] 中文字体支持（待系统配置）
+#### 3️⃣ 从文案生成分镜
 
-### 🚧 待开发
+```bash
+python -m src.main storyboard script.json
+```
 
-#### Phase 6: 工作流编排 (0%)
-- [ ] 端到端流程编排
-- [ ] 状态机管理
-- [ ] 进度监控
-- [ ] 错误恢复
+#### 4️⃣ 缓存管理
 
-#### Phase 7: 抖音专项功能 (0%)
-- [ ] 话题标签生成器
-- [ ] 封面文字生成
-- [ ] 标题优化建议
-- [ ] 热点话题分析
+```bash
+# 查看缓存统计
+python -m src.main cache stats
 
-## 项目结构
+# 清理缓存
+python -m src.main cache clear
+```
+
+### 📊 输出文件结构
+
+```
+outputs/
+├── videos/                     # 最终视频
+│   └── douyin_20260228_113037.mp4
+├── clips/                      # 视频片段
+│   ├── clip_000.mp4
+│   ├── clip_001.mp4
+│   └── ...
+├── metadata/                   # 元数据
+│   ├── req_xxx_script.json
+│   ├── req_xxx_storyboard.json
+│   └── req_xxx_metadata.json
+└── cache/                      # 缓存数据
+```
+
+---
+
+## ⚙️ 配置说明
+
+### 质量评估配置
+
+```yaml
+quality_evaluation:
+  enabled: true
+  threshold: 85.0              # 总分阈值
+  use_llm: true                # 使用LLM评估
+  cache_enabled: true
+  veto_rules_enabled: true     # 启用一票否决
+
+  # 一票否决规则
+  veto_rules:
+    visual_coherence: 40.0
+    narrative_completeness: 50.0
+    generative_risk: 30.0
+
+  # 维度权重
+  dimension_weights:
+    visual_coherence: 0.25
+    transition_smoothness: 0.20
+    narrative_completeness: 0.20
+    generative_risk: 0.20
+    visual_complexity_index: 0.10
+    prompt_convertibility: 0.05
+```
+
+### 视频生成配置
+
+```yaml
+video:
+  aspect_ratio: "9:16"         # 抖音竖屏
+  resolution: "720P"           # 720P或1080P
+  fps: 30
+  style: "douyin_viral"
+  default_duration: 60
+  use_generated_audio: true     # 使用Seedance内置音频
+
+douyin:
+  output_specs:
+    resolution: "1080x1920"
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_codec: "aac"
+
+  # 字幕样式
+  subtitle_styles:
+    large_bold:
+      font: "思源黑体 Bold"
+      size: 80
+      color: "white"
+```
+
+---
+
+## 🏗️ 项目架构
 
 ```
 vidraft/
 ├── src/
-│   ├── __init__.py
-│   ├── main.py                 # CLI入口
-│   ├── config/                 # 配置管理
-│   │   ├── __init__.py
-│   │   └── settings.py         # 配置管理器
-│   ├── core/                   # 核心模块
-│   │   ├── __init__.py
-│   │   ├── analyzer.py         # 需求分析器 ✅
-│   │   ├── script_writer.py    # 文案生成器 ✅
-│   │   ├── storyboard.py       # 分镜头设计器 ✅
-│   │   └── orchestrator.py     # 工作流编排器 🚧
-│   ├── generators/             # 生成器
-│   │   ├── __init__.py
-│   │   ├── base_client.py      # API基类 ✅
-│   │   ├── video_client.py     # 视频生成客户端 ✅
-│   │   └── audio_client.py     # 音频生成客户端 ✅
-│   ├── processors/             # 处理器
-│   │   ├── __init__.py
-│   │   ├── video_assembler.py  # 视频组装器 ✅
-│   │   ├── subtitle_generator.py # 字幕生成器 ✅
-│   │   └── cache_manager.py    # 缓存管理器 🚧
-│   ├── commands/               # CLI命令 (集成在main.py)
-│   │   ├── __init__.py
-│   │   ├── generate_cmd.py     # generate命令 🚧
-│   │   ├── script_cmd.py       # script命令 ✅
-│   │   ├── storyboard_cmd.py   # storyboard命令 ✅
-│   │   └── douyin_cmd.py       # douyin命令 🚧
-│   ├── utils/                  # 工具函数
-│   │   ├── __init__.py
-│   │   ├── hashtag_generator.py 🚧
-│   │   ├── title_optimizer.py  🚧
-│   │   └── douyin_helper.py    🚧
-│   └── models/                 # 数据模型
-│       ├── __init__.py
-│       ├── script.py           # 文案模型 ✅
-│       ├── storyboard.py       # 分镜头模型 🚧
-│       └── video_config.py     # 视频配置模型 ✅
-├── tests/                      # 测试
-│   ├── test_analyzer.py        # 分析器测试 ✅
-│   ├── test_script_writer.py   # 文案生成器测试 ✅
-│   ├── test_storyboard.py      # 分镜头测试 ✅
-│   ├── test_video_client.py    # 视频客户端测试 ✅
-│   ├── test_audio_client.py    # 音频客户端测试 ✅
-│   ├── test_subtitle_generator.py # 字幕生成器测试 ✅
-│   └── test_video_assembler.py # 视频组装器测试 ✅
-├── prompts/                    # 提示词模板
-│   ├── analyze.txt             # 需求分析提示词 ✅
-│   ├── script_douyin.txt       # 抖音文案提示词 ✅
-│   └── storyboard_douyin.txt   # 抖音分镜提示词 ✅
-├── outputs/                    # 输出目录
-│   ├── videos/                 # 最终视频
-│   ├── clips/                  # 视频片段
-│   └── metadata/               # 元数据JSON
-├── docs/                       # 文档
-│   └── DESIGN.md               # 详细设计文档
-├── config.yaml                 # 配置文件（抖音默认）
-├── pyproject.toml              # 项目配置
-├── .env.example                # 环境变量示例
-└── README.md                   # 项目说明
+│   ├── core/                      # 核心模块
+│   │   ├── analyzer.py           # 需求分析器
+│   │   ├── script_writer.py      # 文案生成器
+│   │   ├── storyboard.py         # 分镜头设计器
+│   │   ├── quality_evaluator.py  # 质量评估器 ⭐
+│   │   └── orchestrator.py       # 工作流编排器
+│   ├── generators/                # API客户端
+│   │   ├── video_client.py       # 视频生成（Seedance）
+│   │   ├── image_client.py       # 图像生成
+│   │   ├── audio_client.py       # 音频生成
+│   │   └── llm_client.py         # LLM客户端
+│   ├── processors/                # 视频处理
+│   │   ├── video_assembler.py    # 视频组装
+│   │   └── subtitle_generator.py # 字幕生成
+│   ├── models/                    # 数据模型
+│   │   └── quality.py            # 质量评估模型
+│   └── main.py                   # CLI入口
+├── tests/                         # 测试套件
+├── prompts/                       # 提示词模板
+├── config.yaml                    # 配置文件
+└── pyproject.toml                 # 项目配置
 ```
 
-## 技术栈
+### 🔄 核心工作流
 
-- **Python 3.10+**: 主要开发语言
-- **Click**: CLI框架
-- **Pydantic**: 数据验证
-- **火山方舟/阿里百炼**: AI生成API
-- **FFmpeg**: 视频处理
-- **Rich**: 终端美化
-- **Pytest**: 测试框架
+```
+1️⃣ 需求分析 (DemandAnalyzer)
+   └─> 提取知识点、传播策略、目标受众
 
-## 开发指南
+2️⃣ 文案生成 (ScriptWriter)
+   └─> 6段式抖音爆款文案（黄金3秒+痛点+概念+案例+总结+CTA）
+
+3️⃣ 分镜头设计 (StoryboardDesigner)
+   └─> 17个镜头（3秒/镜头），9:16竖屏画面描述
+
+4️⃣ 质量评估 (QualityEvaluator) ⭐
+   └─> 6维度评分，阈值85分，自动重试机制
+
+5️⃣ 视频生成 (VideoClient)
+   └─> Seedance API批量生成视频片段
+
+6️⃣ 视频组装 (VideoAssembler)
+   └─> FFmpeg拼接、字幕烧录、格式转换
+```
+
+---
+
+## 🎯 质量评估系统
+
+### 评估维度
+
+| 维度 | 权重 | 说明 |
+|------|------|------|
+| **visual_coherence** | 25% | 场景连贯性、主体一致性 |
+| **transition_smoothness** | 20% | 段落逻辑承接、转场流畅度 |
+| **narrative_completeness** | 20% | 问题→原因→机制→解决→总结 |
+| **generative_risk** | 20% | 抽象概念具象化、信息过载检测 |
+| **visual_complexity_index** | 10% | 视觉元素数量统计 |
+| **prompt_convertibility** | 5% | Prompt可转换性评级 |
+
+### 评分机制
+
+- **总分计算**：加权平均（0-100分）
+- **通过阈值**：85分
+- **一票否决**：任一维度低于阈值直接拦截
+- **自动重试**：未通过自动改进建议并重试（最多2次）
+
+---
+
+## 📝 开发指南
 
 ### 运行测试
 
@@ -324,8 +350,8 @@ vidraft/
 # 运行所有测试
 pytest
 
-# 运行特定测试文件
-pytest tests/test_analyzer.py
+# 运行特定测试
+pytest tests/test_quality_evaluator.py
 
 # 查看覆盖率
 pytest --cov=src tests/
@@ -346,102 +372,71 @@ ruff check src/ tests/
 
 ### 添加新功能
 
-1. 在对应模块创建功能函数
-2. 编写单元测试
-3. 更新CLI命令（如需要）
+1. 创建功能分支
+2. 编写代码和测试
+3. 运行测试确保通过
 4. 更新文档
-5. 运行测试确保通过
+5. 提交Pull Request
 
-## 配置说明
+---
 
-### 抖音默认配置
+## 🔧 常见问题
 
-```yaml
-video:
-  aspect_ratio: "9:16"  # 竖屏
-  resolution: "720P"    # 可选 720P/1080P
-  fps: 30
-  style: "douyin_viral"
-  default_duration: 60  # 秒
+### Q: 视频生成时间？
 
-douyin:
-  shot_rules:
-    min_duration: 2     # 最短2秒
-    max_duration: 5     # 最长5秒
-    optimal_duration: 3 # 最佳3秒
-    transition_time: 0.3 # 转场时间
-```
+A: 60秒视频约需40-50分钟（17个片段 × ~2分钟/片段）
 
-## 使用示例
-
-### 生成文案
-
-```bash
-# 基础用法
-vidraft script "认知失调理论"
-
-# 指定参数
-vidraft script "社会认同原理" \
-  --duration 60 \
-  --audience "大学生" \
-  --style "douyin_viral" \
-  --output my_script.json
-
-# 禁用缓存
-vidraft script "锚定效应" --no-cache
-```
-
-### 查看结果
-
-```bash
-# 生成的JSON文件包含:
-# - analysis: 需求分析结果
-# - script: 完整文案
-#   - sections: 6段式结构文案
-#   - douyin_metadata: 抖音元数据（标题、标签、封面）
-
-cat my_script.json | jq '.script.douyin_metadata'
-```
-
-## 常见问题
-
-### Q: 如何获取火山方舟API密钥？
-
-A: 访问 [火山方舟平台](https://console.volcengine.com/ark) 注册并创建API密钥。推荐使用火山方舟，支持更长的视频时长（2-12秒）和音画同步生成。
-
-### Q: 如何获取百炼API密钥？
-
-A: 访问 [阿里百炼平台](https://bailian.console.aliyun.com/) 注册并创建API密钥。
-
-### Q: 支持哪些视频时长？
+### Q: 如何提升生成速度？
 
 A:
-- 火山方舟：2-12秒（推荐）
-- 阿里百炼：2-5秒
+- 启用缓存（默认开启）
+- 使用更短的时长（30秒 vs 60秒）
+- 确保网络稳定
 
-### Q: 如何切换API提供商？
+### Q: 中文乱码问题？
 
-A: 修改 `config.yaml` 中的 `api_provider` 字段：
-```yaml
-api_provider: "volcengine"  # 或 "bailian"
-```
+A: 已修复（v0.3.0+）。使用 `ensure_ascii=False` 确保中文正确传输。
 
-或设置环境变量：
-```bash
-export API_PROVIDER=volcengine
-```
+### Q: 质量评估失败怎么办？
 
-### Q: 可以生成其他平台的视频吗？
+A: 系统会自动重试（最多2次），并根据评估报告改进storyboard。
 
-A: 当前专注于抖音平台，未来计划支持快手、视频号等平台。
+---
 
-### Q: 缓存如何工作？
+## 🗺️ 路线图
 
-A: 基于内容hash的缓存系统，相同输入直接返回缓存结果，节省API成本。注意：切换API提供商后，缓存会失效。
+### ✅ v0.3.0 (已完成)
+- [x] 质量评估系统
+- [x] 中文乱码修复
+- [x] 自动重试机制
+- [x] 端到端工作流
 
-## 贡献指南
+### 🚧 v0.4.0 (计划中)
+- [ ] Web界面
+- [ ] 批量生成模式
+- [ ] 更多视频风格
+- [ ] 本地模型支持
 
-欢迎贡献！请遵循以下流程：
+### 💡 v1.0.0 (未来)
+- [ ] 多平台支持（快手、视频号）
+- [ ] 实时预览功能
+- [ ] AI剪辑助手
+- [ ] 云端部署版本
+
+---
+
+## 🤝 贡献指南
+
+欢迎各种形式的贡献！
+
+### 贡献方式
+
+- 🐛 **报告Bug** - 提Issue详细描述问题
+- 💡 **提出建议** - 新功能想法、优化建议
+- 🔧 **提交代码** - Fork → 修改 → PR
+- 📖 **改进文档** - 完善使用文档、示例
+
+### 开发流程
 
 1. Fork本仓库
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
@@ -449,46 +444,38 @@ A: 基于内容hash的缓存系统，相同输入直接返回缓存结果，节�
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 创建Pull Request
 
-### 开发规范
+### 代码规范
 
-- 遵循PEP 8代码规范
+- 遵循 [PEP 8](https://pep8.org/)
 - 编写单元测试（覆盖率>80%）
+- 添加类型提示
 - 更新相关文档
-- 使用类型提示
-
-## 路线图
-
-### v0.2.0 (进行中)
-- [ ] 完成分镜头设计模块
-- [ ] 集成万相2.6 i2v API
-- [ ] 实现视频组装功能
-
-### v0.3.0 (计划中)
-- [ ] 端到端视频生成
-- [ ] 抖音专项功能
-- [ ] Web界面
-
-### v1.0.0 (未来)
-- [ ] 多平台支持
-- [ ] 批量生成模式
-- [ ] 本地模型支持
-
-## 许可证
-
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
-
-## 联系方式
-
-- 项目主页: [https://github.com/yourname/vidraft](https://github.com/yourname/vidraft)
-- 问题反馈: [GitHub Issues](https://github.com/yourname/vidraft/issues)
-
-## 致谢
-
-- [火山方舟](https://console.volcengine.com/ark) - 提供强大的视频生成API
-- [阿里百炼平台](https://bailian.console.aliyun.com/) - 提供LLM和视频生成API
-- [Click](https://click.palletsprojects.com/) - 优秀的CLI框架
-- [Rich](https://rich.readthedocs.io/) - 美化终端输出
 
 ---
 
-⭐ 如果这个项目对你有帮助，请给个Star！
+## 📄 许可证
+
+本项目采用 [MIT](LICENSE) 许可证。
+
+---
+
+## 🙏 致谢
+
+感谢以下开源项目和服务：
+
+- [火山方舟 Seedance API](https://console.volcengine.com/ark) - 强大的视频生成API
+- [阿里百炼 Wanxiang API](https://bailian.console.aliyun.com/) - LLM和视频生成API
+- [Click](https://click.palletsprojects.com/) - 优雅的CLI框架
+- [Rich](https://rich.readthedocs.io/) - 终端美化
+- [Pydantic](https://docs.pydantic.dev/) - 数据验证
+- [FFmpeg](https://ffmpeg.org/) - 视频处理
+
+---
+
+<div align="center">
+
+**⭐ 如果这个项目对您有帮助，请给个Star！**
+
+**Made with ❤️ by [qiuhao](https://github.com/qiuhao)**
+
+</div>
