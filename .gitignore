@@ -64,6 +64,8 @@ Thumbs.db
 htmlcov/
 .tox/
 .pytest_cache/
+test/
+
 
 # MyPy
 .mypy_cache/
