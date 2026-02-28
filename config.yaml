@@ -1,0 +1,167 @@
+# 百炼平台配置
+bailian:
+  api_key: "${BAILIAN_API_KEY}"
+  llm_model: "qwen-max"
+  llm_temperature: 0.7
+  llm_max_tokens: 2000
+  video_model: "wan2.6-i2v-flash"
+  video_base_url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation"
+  image_model: "wan2.6-t2i"
+  image_base_url: "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation"
+  max_concurrent: 5
+  timeout: 600
+  audio_model: "sambert-zhichu-v1"
+  default_voice: "zhixiaobai"
+
+# 火山方舟平台配置
+volcengine:
+  api_key: "${ARK_API_KEY}"
+  llm_model: "doubao-seed-2-0-pro-260215"
+  llm_temperature: 0.7
+  llm_max_tokens: 4000
+  video_model: "doubao-seedance-1-5-pro-251215"
+  image_model: "doubao-seedream-5-0-260128"
+  base_url: "https://ark.cn-beijing.volces.com/api/v3"
+  max_concurrent: 5
+  timeout: 600
+  watermark: true
+
+  # TTS配置
+  tts_app_id: "${VOLCENGINE_TTS_APP_ID}"
+  tts_access_token: "${VOLCENGINE_TTS_ACCESS_TOKEN}"
+  tts_secret_key: "${VOLCENGINE_TTS_SECRET_KEY}"
+  tts_cluster: "volcano_tts"
+  tts_default_voice: "zh_female_qingxin"
+
+# API提供商选择
+api_provider: "volcengine"  # 用于视频/图像生成
+llm_provider: "volcengine"  # 用于文案生成和分镜头设计（使用responses API）
+
+# 抖音视频默认配置
+video:
+  aspect_ratio: "9:16"  # 抖音竖屏
+  resolution: "720P"    # 720P或1080P
+  fps: 30
+  style: "douyin_viral"
+  default_duration: 60  # 抖音标准时长
+  use_generated_audio: true  # 使用视频生成的音频（Seedance音画同步，推荐）
+
+# 抖音风格配置
+douyin:
+  # 视频规格
+  output_specs:
+    resolution: "1080x1920"
+    codec: "libx264"
+    preset: "medium"
+    crf: 23
+    audio_codec: "aac"
+    audio_bitrate: "128k"
+    format: "mp4"
+    movflags: "+faststart"
+
+  # 字幕样式
+  subtitle_styles:
+    large_bold:
+      font: "思源黑体 Bold"
+      size: 80
+      color: "white"
+      outline: 3
+      outline_color: "black"
+      position: "bottom"
+      animation: "pop_in"
+    highlight:
+      font: "思源黑体 Bold"
+      size: 90
+      color: "#FFD700"
+      outline: 3
+      outline_color: "black"
+      background: "#80000000"
+      animation: "scale_up"
+    normal:
+      font: "思源黑体"
+      size: 70
+      color: "white"
+      outline: 2
+      outline_color: "black"
+      position: "bottom"
+
+  # 镜头规则
+  shot_rules:
+    min_duration: 2
+    max_duration: 5
+    optimal_duration: 3
+    transition_time: 0.3
+
+  # 文案结构
+  script_structure:
+    hook_duration: 3
+    pain_duration: 7
+    concept_duration: 15
+    example_duration: 10
+    summary_duration: 7
+    cta_duration: 3
+
+# 输出配置
+output:
+  base_dir: "./outputs"
+  videos_dir: "./outputs/videos"
+  clips_dir: "./outputs/clips"
+  metadata_dir: "./outputs/metadata"
+  keep_intermediate: false
+  format: "mp4"
+
+# 缓存配置
+cache:
+  enabled: true
+  dir: "./cache"
+  analysis_dir: "./cache/analysis"
+  scripts_dir: "./cache/scripts"
+  storyboards_dir: "./cache/storyboards"
+  clips_dir: "./cache/clips"
+  audio_dir: "./cache/audio"
+  quality_evaluations_dir: "./cache/quality_evaluations"
+  max_size_gb: 10
+  ttl_days: 7
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "./vidraft.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 性能配置
+performance:
+  max_concurrent_requests: 5
+  chunk_size: 5
+  enable_streaming: true
+  test_mode: false  # 测试模式：true=使用缓存数据（零成本），false=正常API调用
+
+# 错误处理配置
+error_handling:
+  max_retries: 3
+  retry_delay: 2
+  fallback_to_image: true
+
+# 质量评估配置
+quality_evaluation:
+  enabled: true
+  threshold: 85.0  # 总分阈值，超过此分数才能继续生成视频
+  use_llm: true  # 使用LLM进行评估（如需节省成本可设为false）
+  cache_enabled: true  # 启用评估结果缓存
+  veto_rules_enabled: true  # 启用一票否决规则
+
+  # 一票否决规则（即使总分>=85，某维度过低也会被拦截）
+  veto_rules:
+    visual_coherence: 40.0  # 视觉连贯性低于40分直接否决
+    narrative_completeness: 50.0  # 叙事完整性低于50分直接否决
+    generative_risk: 30.0  # 生成风险高于70（即分数<30）直接否决
+
+  # 维度权重（总和应为1.0）
+  dimension_weights:
+    visual_coherence: 0.25  # 视觉连贯性
+    transition_smoothness: 0.20  # 转场流畅性
+    narrative_completeness: 0.20  # 叙事完整性
+    generative_risk: 0.20  # 生成风险
+    visual_complexity_index: 0.10  # 视觉复杂度指数
+    prompt_convertibility: 0.05  # 提示词可转换性
+
