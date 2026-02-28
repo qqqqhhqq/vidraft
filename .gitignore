@@ -104,3 +104,6 @@ coverage.xml
 .Python
 pip-log.txt
 pip-delete-this-directory.txt
+
+# Documentation (local only, not committed to remote)
+docs/
